@@ -52,8 +52,8 @@ las apps de RetroMetal, una tarjeta para la Raspberry Pi que arranca en un menú
   <li>En APPS, arranca MetalNess (<a href="https://retrometalproject.github.io/launcher/es.html#apps">7</a>).</li>
   <li>Copia tus juegos en la tarjeta y arranca uno desde GAMES (sección 4).</li>
 </ol>
-<p>Los juegos los pones tú. Los de cartucho no necesitan nada más; los de disco necesitan la BIOS de la consola, que también pones tú
-(sección 5).</p>
+<p>Los juegos los pones tú. Los de cartucho no necesitan nada más; los de disco necesitan la BIOS de la consola, que MetalNess
+descarga con red (sección 5).</p>
 <p>Las secciones FILES, INPUT y NETWORK de MetalNess, y las primeras filas de vídeo de sus SETTINGS, son las del launcher: las
 explica la guía de RetroMetal.</p>
 
@@ -64,7 +64,7 @@ explica la guía de RetroMetal.</p>
   la red.</li>
   <li>Un <b>mando USB</b> o un <b>teclado USB</b>; dos mandos para dos jugadores.</li>
   <li><b>Tus juegos</b>: cartuchos (<code>.nes</code>) y discos de Famicom (<code>.fds</code>), sin comprimir.</li>
-  <li><b>Solo para los discos</b>: la BIOS del Famicom Disk System, <code>disksys.rom</code> (sección 5).</li>
+  <li><b>Solo para los discos</b>: la BIOS del Famicom Disk System: se descarga con red, o la pones tú (sección 5).</li>
 </ul>
 
 <h2 id="outer"><span class="n">3.</span> La pantalla exterior</h2>
@@ -111,8 +111,10 @@ juego y pulsa <kbd>ENTER</kbd>.</p>
 <h2 id="disks"><span class="n">5.</span> Juegos de disco: el Famicom Disk System</h2>
 <p>En Japón, la Famicom tuvo una unidad de disco, con juegos propios. Sus archivos acaban en <code>.fds</code>.</p>
 <h3>5.1 La BIOS</h3>
-<p>La unidad lleva dentro un programa, su BIOS, y sin él los juegos de disco no arrancan. <b>MetalNess no la trae</b>: la tuya va en la carpeta
-<code>NES</code> con el nombre <code>disksys.rom</code> (8 KB). Si falta, MetalNess dice «Disk games need the BIOS: put
+<p>La unidad lleva dentro un programa, su BIOS, y sin él los juegos de disco no arrancan. Es de Nintendo, así que no viene dentro
+de MetalNess. <b>Con red</b> (cable o Wi-Fi), MetalNess la descarga automáticamente la primera vez que arranca: DOWNLOADING THE BIOS un momento
+(<kbd>ESC</kbd> lo para), luego BIOS downloaded. <b>Sin red,</b> copias la tuya en la carpeta <code>NES</code> con el nombre
+<code>disksys.rom</code> (8 KB). Si falta, MetalNess dice «Disk games need the BIOS: put
 disksys.rom in NES/».</p>
 <h3>5.2 Cambiar de cara</h3>
 <p>La mayoría de los discos tienen dos caras, A y B, y el juego pide la otra cuando la necesita: «PLEASE SET SIDE B», o lo mismo en japonés
@@ -245,7 +247,7 @@ borrarlo deja la carpeta <code>NES</code> como está: tus juegos y tus partidas 
   <tr><th>Qué pasa</th><th>Qué hacer</th></tr>
   <tr><td>«No games here.»</td><td>La carpeta no tiene juegos: copia en ella los tuyos, sin comprimir, o ve a otra carpeta
   (sección 4).</td></tr>
-  <tr><td>«Disk games need the BIOS: ...»</td><td>Copia la tuya en <code>NES/disksys.rom</code> (5.1).</td></tr>
+  <tr><td>«Disk games need the BIOS: ...»</td><td>Conecta la red y arranca MetalNess otra vez, o copia la tuya en <code>NES/disksys.rom</code> (5.1).</td></tr>
   <tr><td>Un juego de disco pide la cara B una y otra vez, o da ERR 07</td><td>Se cambió antes de que el juego la pidiera: cámbiala dos veces más, o
   arranca el juego de nuevo (5.2).</td></tr>
   <tr><td>Un juego de disco se queda en negro al arrancar</td><td>Dale un minuto: algunos tardan eso en cargar (5.2).</td></tr>

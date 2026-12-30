@@ -1,4 +1,4 @@
-MetalNess 0.5.0 beta, build dbf74140: our changes to code that is other people's (GPLv3 section 5(a))
+MetalNess 0.5.0 beta, build 2816c269: our changes to code that is other people's (GPLv3 section 5(a))
 
 apps/nes/third_party/nestopia/
   Nestopia (libretro's repository, f7f5868), copied on 2026-12-30: unchanged. Left out: the files its core doesn't use;
@@ -15,5 +15,11 @@ patches/circle/
   0003, 2026-11-24: include/circle/usb/usbdevicefactory.h and lib/usb/usbdevicefactory.cpp, the user device factory,
         backported from Circle's develop branch (774ef775, 65dccd9d).
   0004, 2026-12-04: lib/usb/usbgamepadxboxone.cpp, the Xbox One and Series pads' Xbox button.
-  0005, 2026-12-20: lib/net/dnsclient.cpp, the DNS client looks for its answer every 10 ms (not used here).
-  0006, 2026-12-20: lib/net/tcpconnection.cpp, TCP's receive window 44 segments (not used here).
+  0005, 2026-12-20: lib/net/dnsclient.cpp, the DNS client looks for its answer every 10 ms.
+  0006, 2026-12-20: lib/net/tcpconnection.cpp, TCP's receive window 44 segments.
+  0007, 2026-12-27: lib/usb/usbgamepadxbox360.cpp, usbgamepadxboxone.cpp, usbgamepad8bitdo.cpp, usbgamepadps4.cpp and
+        usbgamepadswitchpro.cpp, a pad's rumble (the PS4's LEDs too) sent without waiting for the USB transfer.
+
+components/rmunzip/tinfl.h
+  tinfl v1.11 (Rich Geldreich's miniz, public domain), the inflate-only part of PhysicsFS 3.2.0's physfs_miniz.h,
+  copied on 2026-12-20 without PhysicsFS's zlib-style wrapper; its types made stdint's, marked RASPMETAL.

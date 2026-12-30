@@ -28,7 +28,7 @@ case $ROOT in *[[:space:]]*) echo "the folder's path has a space: $ROOT"; exit 1
 [ -f "$TP/circle/Rules.mk" ] || { echo "Circle not found in $TP/circle ($FETCH)"; exit 1; }
 [ -f "$TP/circle-newlib/newlib/configure" ] || { echo "newlib not found in $TP/circle-newlib ($FETCH)"; exit 1; }
 [ -f "$TP/hostap/COPYING" ] || { echo "hostap not found in $TP/hostap ($FETCH)"; exit 1; }
-for d in ; do
+for d in mbedtls; do
 	[ -n "$(ls -A "$TP/$d" 2>/dev/null)" ] || { echo "$d not found in $TP/$d ($FETCH)"; exit 1; }
 done
 export PATH="$TOOLCHAIN/bin:$PATH"

@@ -14,3 +14,7 @@
 	path = third_party/hostap
 	url = https://github.com/RetroMetalProject/hostap.git
 	shallow = true
+[submodule "third_party/mbedtls"]
+	path = third_party/mbedtls
+	url = https://github.com/RetroMetalProject/mbedtls.git
+	shallow = true

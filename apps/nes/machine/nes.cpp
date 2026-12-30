@@ -108,6 +108,18 @@ static bool LoadBIOS (void)
 	return n == sizeof Buffer && NES_SUCCEEDED (Fds.SetBIOS (&In));
 }
 
+// no BIOS on the card: the catalog's file is fetched (emu_platform, once a boot)
+static const char *FilesWanted (void)
+{
+	FILE *pFile = fopen ("/NES/disksys.rom", "rb");
+	if (pFile == 0)
+	{
+		return "DOWNLOADING THE BIOS";
+	}
+	fclose (pFile);
+	return 0;
+}
+
 static int Sides (int *pNow)
 {
 	if (!s_bLoaded || !s_bDisk)
@@ -413,6 +425,8 @@ static emu_machine_t Make (void)
 	M.insert_disc = InsertSide;
 	M.disc_title = "DISK";
 	M.disc_label = SideLabel;
+	M.files_wanted = FilesWanted;
+	M.files_done = "BIOS downloaded";
 	M.state_save = StateSave;
 	M.state_load = StateLoad;
 	M.stat = Stat;

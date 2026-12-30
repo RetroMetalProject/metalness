@@ -51,7 +51,7 @@ one of the apps of RetroMetal, a card for the Raspberry Pi that starts into a me
   <li>In APPS, start MetalNess (<a href="https://retrometalproject.github.io/launcher/en.html#apps">7</a>).</li>
   <li>Copy your games onto the card and start one from GAMES (section 4).</li>
 </ol>
-<p>The games you bring yourself. Cartridge games need nothing else; disk games need the console's BIOS, yours too (section 5).</p>
+<p>The games you bring yourself. Cartridge games need nothing else; disk games need the console's BIOS, which MetalNess downloads with a network (section 5).</p>
 <p>MetalNess's FILES, INPUT and NETWORK sections, and the first video rows of its SETTINGS, are the launcher's: the RetroMetal
 guide explains them.</p>
 
@@ -62,7 +62,7 @@ guide explains them.</p>
   the network.</li>
   <li>A <b>USB pad</b> or a <b>USB keyboard</b>; two pads for two players.</li>
   <li><b>Your games</b>: cartridges (<code>.nes</code>) and Famicom disks (<code>.fds</code>), not zipped.</li>
-  <li><b>For the disks only</b>: the Famicom Disk System's BIOS, <code>disksys.rom</code> (section 5).</li>
+  <li><b>For the disks only</b>: the Famicom Disk System's BIOS: downloaded with a network, or supplied by you (section 5).</li>
 </ul>
 
 <h2 id="outer"><span class="n">3.</span> The outer screen</h2>
@@ -108,8 +108,10 @@ file server (<a href="https://retrometalproject.github.io/launcher/en.html#netwo
 <h2 id="disks"><span class="n">5.</span> Disk games: the Famicom Disk System</h2>
 <p>In Japan the Famicom had a disk drive, with games of its own. Their files end in <code>.fds</code>.</p>
 <h3>5.1 The BIOS</h3>
-<p>The drive has a program inside, its BIOS, and disk games don't start without it. <b>MetalNess doesn't bring it</b>: yours goes in the
-<code>NES</code> folder with the name <code>disksys.rom</code> (8 KB). Without it, MetalNess says "Disk games need the BIOS: put
+<p>The drive has a program inside, its BIOS, and disk games don't start without it. It is Nintendo's, so it doesn't come inside
+MetalNess. <b>With a network</b> (cable or Wi-Fi), MetalNess downloads it by itself the first time it starts: DOWNLOADING THE BIOS for a moment
+(<kbd>ESC</kbd> stops it), then BIOS downloaded. <b>Without one,</b> you copy yours into the <code>NES</code> folder with the name
+<code>disksys.rom</code> (8 KB). Without it, MetalNess says "Disk games need the BIOS: put
 disksys.rom in NES/".</p>
 <h3>5.2 Changing sides</h3>
 <p>Most disks have two sides, A and B, and the game asks when it wants the other: "PLEASE SET SIDE B", or the same in Japanese
@@ -237,7 +239,7 @@ it leaves the <code>NES</code> folder as it is: your games and saves stay.</p>
   <tr><th>What happens</th><th>What to do</th></tr>
   <tr><td>"No games here."</td><td>The folder has no games: copy yours into it, unzipped, or go to another folder
   (section 4).</td></tr>
-  <tr><td>"Disk games need the BIOS: ..."</td><td>Copy yours to <code>NES/disksys.rom</code> (5.1).</td></tr>
+  <tr><td>"Disk games need the BIOS: ..."</td><td>Connect a network and start MetalNess again, or copy yours to <code>NES/disksys.rom</code> (5.1).</td></tr>
   <tr><td>A disk game asks for side B again and again, or shows ERR 07</td><td>The disk was changed before the game asked: change twice more, or start the
   game again (5.2).</td></tr>
   <tr><td>A disk game stays black after the start</td><td>Give it a minute: some load for that long (5.2).</td></tr>

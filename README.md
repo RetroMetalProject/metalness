@@ -7,9 +7,10 @@ whose [launcher](https://github.com/RetroMetalProject/launcher) installs and upd
 NES, Famicom and Famicom Disk System are trademarks of Nintendo; MetalNess is not affiliated with Nintendo.
 
 It plays NTSC and PAL cartridges, with the sound chips some Famicom cartridges added, and the Famicom Disk System's games. Those need the
-console's BIOS, which **does not come with MetalNess**: yours goes in the card as `NES/disksys.rom`. The Zapper is not supported yet.
+console's BIOS, which is Nintendo's and doesn't come inside MetalNess: with a network it downloads it at its first start; without one, yours goes
+in the card as `NES/disksys.rom`. The Zapper is not supported yet.
 
-This is the source of MetalNess 0.5.0 beta (build `dbf74140`, shown in its ABOUT).
+This is the source of MetalNess 0.5.0 beta (build `2816c269`, shown in its ABOUT).
 
 **MetalNess is not the official Nestopia.** It uses [Nestopia](https://gitlab.com/jgemu/nestopia)'s core, unchanged, in a program of its own.
 Nestopia's authors give it no support: please report its problems here, not there.
@@ -25,7 +26,7 @@ On Linux, with:
 - the Arm GNU Toolchain 15.2.Rel1 for `aarch64-none-elf` (from developer.arm.com), in
   `~/opt/arm-gnu-toolchain-15.2.rel1-x86_64-aarch64-none-elf` or wherever `TOOLCHAIN` says;
 - `make`, `patch` and `python3`;
-- the submodules in `third_party/`: circle-stdlib, Circle, circle-newlib and Circle's hostap, unmodified forks of
+- the submodules in `third_party/`: circle-stdlib, Circle, circle-newlib, Circle's hostap and Mbed TLS, unmodified forks of
   those projects at the commits `third_party.txt` names. In a clone:
 
 ```
@@ -54,6 +55,8 @@ release's.
   outer screen) and Nestopia (`third_party/nestopia/`);
 - `components/emu_platform/`: the platform under it, shared with the other emulators: the screens and menus
   (`emu_outer.cpp`), FILES (`emu_files.cpp`), video, sound, input, the card;
+- `components/rmcatalog/`, `components/rmhttps/`: the signed catalog read and the BIOS downloaded from the address it lists (HTTPS on
+  Mbed TLS; `emu_catfiles.cpp` in the platform asks for it);
 - `components/filecmd/`: File Commander;
 - the other `components/rm*/`: the link, the card's files and images, settings, input, video modes, sound, drawing, the
   network and its file server (`rmnetui/`; its browser page in `rmnetui/web/`, made into a header by `tools/web2c.py`);
@@ -85,6 +88,7 @@ MetalNess stands on other people's work. Thank you.
 - [QR Code generator](https://github.com/nayuki/QR-Code-generator), by Project Nayuki: the file server's QR code.
 - The [Raspberry Pi firmware](https://github.com/raspberrypi/firmware) and its device trees (built from
   [Raspberry Pi's Linux](https://github.com/raspberrypi/linux)), by Raspberry Pi Ltd, which the release's zip carries.
+- [Mbed TLS](https://github.com/Mbed-TLS/mbedtls), by the Mbed TLS contributors (Trusted Firmware): HTTPS.
 
 ## About this repository
 

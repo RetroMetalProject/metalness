@@ -5,7 +5,8 @@
 # on components/emu_platform: Nestopia (third_party/nestopia, unchanged) and our glue (machine/nes.cpp). It uses the
 # C++ library's exceptions and streams. host/ runs the same machine on the PC.
 
-COMPONENTS = rmlink rmfiles rmsettings rmapps rmui rmlook rmbrowse rminput rminputui rmvideo rmsound rmnet rmnetui emu_platform filecmd rmboot
+COMPONENTS = rmlink rmfiles rmsettings rmapps rmui rmlook rmbrowse rminput rminputui rmvideo rmsound rmnet rmnetui emu_platform filecmd rmboot \
+	     rmhttps rmunzip rmcatalog
 
 include ../../mk/circle-stdlib.mk
 
@@ -15,7 +16,8 @@ NSTOBJS	= machine/nes.o $(patsubst %.cpp,%.o,$(sort $(wildcard $(NST)/*.cpp $(NS
 OBJS	= main.o machine/database.o $(NSTOBJS) \
 	  emu_kernel.o rmfan.o emu_screens.o rmui.o rmlink.o rmsettings.o rmclock.o rmnet.o udpconnection.o rmnetui.o rmnetui_pi.o rmfileserver.o qrcodegen.o rmfiles.o rmapps.o rminput.o rmpadmap.o rmvideo.o \
 	  rmsound.o usbdevicefactory.o usbgamepadxboxone.o \
-	  emu_outer.o rminputui.o rminputui_pi.o emu_card.o emu_files.o rmlook.o rmlookvideo.o rmbrowse.o rmimage.o rmimagedevice.o fm.o fmscreen.o fmkeys.o fmhost.o machine/nes_outer.o
+	  emu_outer.o rminputui.o rminputui_pi.o emu_card.o emu_files.o rmlook.o rmlookvideo.o rmbrowse.o rmimage.o rmimagedevice.o fm.o fmscreen.o fmkeys.o fmhost.o machine/nes_outer.o \
+	  emu_catfiles.o rmcatalog.o rmhttps.o rmunzip.o dnsclient.o tcpconnection.o	# the disks' BIOS from the catalog
 
 C_STANDARD = -std=gnu17
 
@@ -24,13 +26,14 @@ $(NSTOBJS) $(NSTOBJS:.o=.d): CPPFLAGS += -O3 -w -std=gnu++14 -DNDEBUG -DNST_NO_Z
 
 # rmnet (the cable or Wi-Fi, as the launcher) and NETWORK (rmnetui), the Wi-Fi libraries before
 # circle-stdlib's own list; the DHCP fix (patches/circle/0002) through udpconnection.o
-DEFINE	+= -DEMU_RMNET
+DEFINE	+= -DEMU_RMNET -DEMU_CATALOG_FILES	# the disks' BIOS from the catalog
 EXTRALIBS = $(CIRCLEHOME)/addon/wlan/hostap/wpa_supplicant/libwpa_supplicant.a $(CIRCLEHOME)/addon/wlan/libwlan.a \
 	    $(CIRCLEHOME)/lib/sound/libsound.a
 
 EXTRACLEAN = machine/*.o machine/*.d machine/NstDatabase.xml $(NST)/*.o $(NST)/*.d $(NST)/*/*.o $(NST)/*/*.d
 
 include $(CIRCLEHOME)/Rules.mk
+include ../../mk/mbedtls.mk
 include ../../mk/circle-stdlib-end.mk
 
 -include $(DEPS)
