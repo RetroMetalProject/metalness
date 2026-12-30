@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later
+     Copyright (c) 2026 David Crespo Tascón
+     La guía de MetalNess, en español (la traducción de en.html). Solo MetalNess: la tarjeta, el launcher y las secciones
+     que comparten todas las apps están en la guía de RetroMetal (guides/retrometal/ de RaspMetal, en las Pages del
+     repositorio launcher), enlazada desde aquí. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de MetalNess</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="#top">METALNESS</a>
+  <span class="lang"><a href="en.html">English</a> <a class="on" href="es.html">Español</a></span>
+  <span class="stripes" aria-hidden="true"></span>
+</header>
+
+<main id="top">
+<h1 class="title">METALNESS</h1>
+<p class="lead">La NES y la Famicom para la Raspberry Pi · versión 0.5.0 beta</p>
+
+<nav class="toc">
+<ol>
+  <li><a href="#start">Para empezar</a></li>
+  <li><a href="#need">Qué necesita MetalNess</a></li>
+  <li><a href="#outer">La pantalla exterior</a></li>
+  <li><a href="#play">GAMES: jugar a un juego</a></li>
+  <li><a href="#disks">Juegos de disco: el Famicom Disk System</a></li>
+  <li><a href="#saving">Guardar: las partidas del juego y los estados</a></li>
+  <li><a href="#controls">Controles</a></li>
+  <li><a href="#menu">El menú durante una partida</a></li>
+  <li><a href="#settings">SETTINGS y ABOUT</a></li>
+  <li><a href="#trouble">Problemas y soluciones</a></li>
+  <li><a href="#credits">Créditos y licencias</a></li>
+</ol>
+</nav>
+
+<h2 id="start"><span class="n">1.</span> Para empezar</h2>
+<p>MetalNess es la NES, la consola de Nintendo de 1985, y la Famicom japonesa de la que viene, en la Raspberry Pi, con Nestopia. Es una de
+las apps de RetroMetal, una tarjeta para la Raspberry Pi que arranca en un menú, el launcher. La
+<a href="https://retrometalproject.github.io/launcher/es.html">guía de RetroMetal</a> explica la tarjeta y el launcher; en resumen:</p>
+<ol class="steps">
+  <li>Prepara una tarjeta de RetroMetal: descarga la tarjeta de inicio y descomprímela en una tarjeta micro SD en FAT32
+  (<a href="https://retrometalproject.github.io/launcher/es.html#card">guía de RetroMetal, 3</a>).</li>
+  <li>Arranca la Pi con ella, con la red funcionando: un cable, o la Wi-Fi conectada en NETWORK
+  (<a href="https://retrometalproject.github.io/launcher/es.html#network">5</a>).</li>
+  <li>En CATALOG, pon el cursor sobre MetalNess y pulsa <kbd>ENTER</kbd> dos veces
+  (<a href="https://retrometalproject.github.io/launcher/es.html#catalog">6</a>).</li>
+  <li>En APPS, arranca MetalNess (<a href="https://retrometalproject.github.io/launcher/es.html#apps">7</a>).</li>
+  <li>Copia tus juegos en la tarjeta y arranca uno desde GAMES (sección 4).</li>
+</ol>
+<p>Los juegos los pones tú. Los de cartucho no necesitan nada más; los de disco necesitan la BIOS de la consola, que también pones tú
+(sección 5).</p>
+<p>Las secciones FILES, INPUT y NETWORK de MetalNess, y las primeras filas de vídeo de sus SETTINGS, son las del launcher: las
+explica la guía de RetroMetal.</p>
+
+<h2 id="need"><span class="n">2.</span> Qué necesita MetalNess</h2>
+<ul>
+  <li>Una <b>Raspberry Pi 3 Model B o B+</b>, una <b>Raspberry Pi 4 Model B</b>, una <b>Raspberry Pi 400</b> o una
+  <b>Raspberry Pi 5</b>, con lo que indica la <a href="https://retrometalproject.github.io/launcher/es.html#need">guía de RetroMetal</a>: una tarjeta, una pantalla,
+  la red.</li>
+  <li>Un <b>mando USB</b> o un <b>teclado USB</b>; dos mandos para dos jugadores.</li>
+  <li><b>Tus juegos</b>: cartuchos (<code>.nes</code>) y discos de Famicom (<code>.fds</code>), sin comprimir.</li>
+  <li><b>Solo para los discos</b>: la BIOS del Famicom Disk System, <code>disksys.rom</code> (sección 5).</li>
+</ul>
+
+<h2 id="outer"><span class="n">3.</span> La pantalla exterior</h2>
+<p>Es la pantalla propia de MetalNess, la que se ve mientras no hay ningún juego en marcha. Tiene seis secciones en la parte de
+arriba:</p>
+<ul>
+  <li><b>GAMES</b>: tus juegos (sección 4);</li>
+  <li><b>FILES</b>, <b>INPUT</b>, <b>NETWORK</b>: como en el launcher (guía de RetroMetal,
+  <a href="https://retrometalproject.github.io/launcher/es.html#files">8</a>,
+  <a href="https://retrometalproject.github.io/launcher/es.html#input">9</a> y
+  <a href="https://retrometalproject.github.io/launcher/es.html#network">5</a>);</li>
+  <li><b>SETTINGS</b>: la imagen y el sonido (sección 9);</li>
+  <li><b>ABOUT</b>: la versión, los créditos y los datos técnicos.</li>
+</ul>
+<table class="keys">
+  <tr><th>Teclado</th><th>Mando</th><th></th></tr>
+  <tr><td><kbd>CTRL</kbd>+<kbd>←</kbd> <kbd>→</kbd>, <kbd>Mayús</kbd>+<kbd>Tab</kbd> <kbd>Tab</kbd></td><td>LB, RB</td><td>la sección anterior o la siguiente</td></tr>
+  <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>cruceta arriba, abajo</td><td>moverse</td></tr>
+  <tr><td><kbd>←</kbd> <kbd>→</kbd>, <kbd>RePág</kbd> <kbd>AvPág</kbd></td><td>cruceta izquierda, derecha</td><td>en una lista, una página; en una fila que se muestra como &lt; valor &gt;, cambiarla</td></tr>
+  <tr><td><kbd>Inicio</kbd> <kbd>Fin</kbd></td><td></td><td>el primero, el último</td></tr>
+  <tr><td><kbd>ENTER</kbd></td><td>A, Start</td><td>abrir una carpeta, o arrancar un juego</td></tr>
+  <tr><td><kbd>ESC</kbd>, <kbd>Retroceso</kbd></td><td>B</td><td>subir una carpeta</td></tr>
+</table>
+<p>La línea al pie de la pantalla muestra las teclas de cada sección. Cuando no hay carpeta a la que subir,
+<kbd>ESC</kbd> pregunta «ESC again: exit to the launcher».</p>
+
+<h2 id="play"><span class="n">4.</span> GAMES: jugar a un juego</h2>
+<p>Pon tus juegos en la carpeta <code>NES</code>, en la raíz de la tarjeta, donde se abre GAMES: desde un ordenador, o con el
+servidor de archivos (<a href="https://retrometalproject.github.io/launcher/es.html#network">guía de RetroMetal, 5.2</a>). También puedes hacer carpetas dentro. Pon el cursor sobre un
+juego y pulsa <kbd>ENTER</kbd>.</p>
+<figure><img src="images/games.png" alt="GAMES" width="1280" height="720">
+<figcaption>GAMES: los juegos de una carpeta.</figcaption></figure>
+<ul>
+  <li><b>La consola se elige sola</b>: NTSC (América y Japón, 60 Hz) o PAL (Europa, 50 Hz). MetalNess conoce la mayoría de los cartuchos; con
+  los demás, busca <code>(Europe)</code> o <code>(Australia)</code> en el nombre del archivo.</li>
+  <li><b>El sonido añadido de la Famicom</b>, el de los chips que llevaban algunos cartuchos japoneses, también suena.</li>
+  <li><b>Lo que aún no tiene</b>: la Zapper (la pistola), más de dos jugadores y las voces de unos pocos juegos de deportes
+  japoneses.</li>
+</ul>
+<figure><img src="images/game.png" alt="Un juego en marcha" width="1280" height="720">
+<figcaption>Un juego arrancado desde GAMES: Alter Ego.</figcaption></figure>
+<p>Para salir de un juego: <kbd>F12</kbd> o <kbd>ESC</kbd> (el botón Home de un mando) para el menú, y luego EXIT TO MENU (sección 8).</p>
+
+<h2 id="disks"><span class="n">5.</span> Juegos de disco: el Famicom Disk System</h2>
+<p>En Japón, la Famicom tuvo una unidad de disco, con juegos propios. Sus archivos acaban en <code>.fds</code>.</p>
+<h3>5.1 La BIOS</h3>
+<p>La unidad lleva dentro un programa, su BIOS, y sin él los juegos de disco no arrancan. <b>MetalNess no la trae</b>: la tuya va en la carpeta
+<code>NES</code> con el nombre <code>disksys.rom</code> (8 KB). Si falta, MetalNess dice «Disk games need the BIOS: put
+disksys.rom in NES/».</p>
+<h3>5.2 Cambiar de cara</h3>
+<p>La mayoría de los discos tienen dos caras, A y B, y el juego pide la otra cuando la necesita: «PLEASE SET SIDE B», o lo mismo en japonés
+(Bメン). Entonces:</p>
+<ul>
+  <li>en un mando, pulsa <b>LB</b> o <b>RB</b>; en el teclado, <kbd>F9</kbd>. La pantalla muestra DISK, SIDE B, y a los tres segundos el disco
+  ya está puesto;</li>
+  <li>o en el menú (sección 8), elige la cara en la fila DISK y pulsa <kbd>ENTER</kbd>. En los pocos juegos de dos discos, la fila tiene las
+  cuatro caras.</li>
+</ul>
+<p><b>Espera a que el juego la pida.</b> Si la cambias antes de tiempo, el juego puede dar un error (ERR 07) o seguir pidiendo la cara que ya
+está puesta: cámbiala entonces dos veces más, a la A y otra vez a la B.</p>
+<p>La carga tarda lo que tardaba: algunos juegos se quedan hasta un minuto con la pantalla quieta o en negro.</p>
+
+<h2 id="saving"><span class="n">6.</span> Guardar: las partidas del juego y los estados</h2>
+<h3>6.1 Las partidas del propio juego</h3>
+<p>Algunos juegos guardan tu partida. MetalNess la guarda en un archivo junto al juego: <code>nombre.sav</code> si es un cartucho,
+<code>nombre.dsv</code> si es un disco. Tu archivo <code>.fds</code> no cambia nunca; para empezar con el disco limpio, borra su
+<code>.dsv</code>.</p>
+<ul>
+  <li><b>Abre el menú antes de apagar la Pi</b> (<kbd>F12</kbd>, o el botón Home de un mando): así la partida se escribe en la
+  tarjeta. También se escribe cada minuto, y al salir del juego.</li>
+</ul>
+<h3>6.2 Estados</h3>
+<p>Un estado es la consola entera, guardada en cualquier momento del juego. Hay 35 ranuras, de la 1 a la 9 y de la A a la Z:
+en SAVE STATE, en el menú, <kbd>←</kbd> <kbd>→</kbd> eligen la ranura y <kbd>ENTER</kbd> guarda. La fila dice SAVED cuando la
+ranura tiene uno. LOAD STATE, en la misma ranura, lo recupera. GAMES muestra cuántos estados tiene un juego.</p>
+<p>Un estado es un archivo junto al juego: <code>nombre.ns1</code>, <code>nombre.ns2</code> y así sucesivamente. Puede que una
+versión nueva de MetalNess no cargue los estados de una anterior: para lo que quieras conservar, usa la partida del propio
+juego.</p>
+
+<h2 id="controls"><span class="n">7.</span> Controles</h2>
+<h3>7.1 Teclado y mando</h3>
+<p>El teclado es del jugador 1, junto con el primer mando.</p>
+<table class="keys">
+  <tr><th>NES</th><th>Teclado</th><th>Mando</th></tr>
+  <tr><td>Cruceta</td><td>las flechas</td><td>cruceta o joystick izquierdo</td></tr>
+  <tr><td>A</td><td><kbd>Z</kbd></td><td>A o X (los de un mando de Xbox: abajo, izquierda)</td></tr>
+  <tr><td>B</td><td><kbd>X</kbd></td><td>B o Y (derecha, arriba)</td></tr>
+  <tr><td>SELECT</td><td><kbd>Tab</kbd> o la barra espaciadora</td><td>Select</td></tr>
+  <tr><td>START</td><td><kbd>ENTER</kbd></td><td>Start</td></tr>
+  <tr><td>La otra cara de un disco (5.2)</td><td><kbd>F9</kbd></td><td>LB o RB</td></tr>
+  <tr><td>El menú de MetalNess (sección 8)</td><td><kbd>F12</kbd>, <kbd>ESC</kbd></td><td>Home</td></tr>
+  <tr><td>Vuelta al launcher</td><td><kbd>ESC</kbd> pulsado 2 segundos</td><td>Select + Start, pulsados</td></tr>
+  <tr><td>El siguiente VIDEO SCALING (sección 8)</td><td><kbd>F7</kbd></td><td></td></tr>
+  <tr><td>El OSD, sí o no (sección 8)</td><td><kbd>F11</kbd></td><td></td></tr>
+</table>
+<p><b>¿Prefieres A y B al revés?</b> BUTTONS, en el menú y en INPUT: NORMAL en lugar de INVERT.</p>
+<h3>7.2 Jugadores</h3>
+<p>INPUT muestra qué mando es cada jugador, y permite cambiarlo (<a href="https://retrometalproject.github.io/launcher/es.html#input">guía de RetroMetal, 9</a>). También se pueden
+cambiar ahí los botones de cualquier mando (<a href="https://retrometalproject.github.io/launcher/es.html#input">9.1</a>). MetalNess admite dos jugadores.</p>
+
+<h2 id="menu"><span class="n">8.</span> El menú durante una partida</h2>
+<p><kbd>F12</kbd> o <kbd>ESC</kbd> (el botón Home de un mando) abre el menú de MetalNess sobre el juego en pausa; otra vez,
+o CONTINUE, lo cierra. <kbd>↑</kbd> <kbd>↓</kbd> eligen una fila, <kbd>←</kbd> <kbd>→</kbd> la cambian, <kbd>ENTER</kbd> la
+ejecuta.</p>
+<figure><img src="images/menu.png" alt="El menú durante una partida" width="1280" height="720">
+<figcaption>El menú sobre un juego.</figcaption></figure>
+<table class="keys">
+  <tr><th>Fila</th><th></th></tr>
+  <tr><td>CONTINUE</td><td>vuelve al juego</td></tr>
+  <tr><td>SAVE STATE, LOAD STATE</td><td>los estados, por ranuras (6.2)</td></tr>
+  <tr><td>DISK</td><td>en un juego de disco: la cara que quieres poner, y <kbd>ENTER</kbd> (5.2)</td></tr>
+  <tr><td>VIDEO SCALING</td><td>cómo se amplía la imagen (8.1)</td></tr>
+  <tr><td>ASPECT RATIO</td><td>la forma de la imagen (8.1)</td></tr>
+  <tr><td>TIMING</td><td>MACHINE (la predeterminada): la velocidad y el sonido reales de la consola; si la pantalla va a otra
+  frecuencia, el movimiento puede dar saltitos. VIDEO: movimiento suave, a la velocidad de la pantalla: un juego de 50 Hz va más
+  rápido en una pantalla de 60 Hz, y su sonido más agudo.</td></tr>
+  <tr><td>VIDEO MODE</td><td>el modo de vídeo, como en SETTINGS
+  (<a href="https://retrometalproject.github.io/launcher/es.html#settings">guía de RetroMetal, 10.1</a>)</td></tr>
+  <tr><td>OSD</td><td>unas cifras arriba a la derecha, sí o no: la velocidad, la carga, la temperatura de la Pi</td></tr>
+  <tr><td>BUTTONS</td><td>INVERT (la predeterminada) o NORMAL: intercambia A y B</td></tr>
+  <tr><td>PALETTE</td><td>los colores: la NES enviaba los suyos a la tele, y no había dos teles que los mostraran igual. PVM (la predeterminada,
+  la de un monitor de estudio), SMOOTH, NOFRENDO, COMPOSITE, CLASSIC o NTSC</td></tr>
+  <tr><td>RESET</td><td>el botón de reinicio de la consola: <kbd>ENTER</kbd> y otra vez <kbd>ENTER</kbd></td></tr>
+  <tr><td>CONTROLS</td><td>las teclas y los mandos en pantalla, en tres páginas (<kbd>←</kbd> <kbd>→</kbd>)</td></tr>
+  <tr><td>EXIT TO MENU</td><td>vuelve a la pantalla exterior: <kbd>ENTER</kbd> y otra vez <kbd>ENTER</kbd></td></tr>
+  <tr><td>EXIT TO LAUNCHER</td><td>vuelve al launcher: <kbd>ENTER</kbd> y otra vez <kbd>ENTER</kbd></td></tr>
+</table>
+<h3>8.1 La imagen en HDMI</h3>
+<p>Dos filas, en HDMI a 720p y 1080p:</p>
+<table class="keys">
+  <tr><th>ASPECT RATIO</th><th></th></tr>
+  <tr><td>TV</td><td>(la predeterminada) la forma que tenía en una tele: los píxeles de la consola son algo más anchos que altos</td></tr>
+  <tr><td>4:3</td><td>estirada a 4:3, un poco más ancha todavía</td></tr>
+  <tr><td>SQUARE</td><td>píxeles cuadrados, una imagen más estrecha</td></tr>
+</table>
+<table class="keys">
+  <tr><th>VIDEO SCALING</th><th></th></tr>
+  <tr><td>AREA</td><td>(la predeterminada) llena la pantalla de arriba abajo, y sigue nítida</td></tr>
+  <tr><td>INTEGER</td><td>todos los píxeles iguales, la más nítida. A 1080p deja una franja negra arriba y otra abajo. Su forma es la más parecida que
+  puede dar a la de ASPECT RATIO, así que dos de ellas pueden verse igual</td></tr>
+  <tr><td>HW 2X</td><td>llena la pantalla de arriba abajo, más suave</td></tr>
+</table>
+<p>En vídeo compuesto, y en HDMI a 480p y 576p, está PIXELS en su lugar: NATIVE, el ancho de la tele, o SHARP, una imagen más estrecha y más
+limpia.</p>
+
+<h2 id="settings"><span class="n">9.</span> SETTINGS y ABOUT</h2>
+<p>Los SETTINGS de MetalNess tienen las filas de vídeo del launcher, VIDEO OUTPUT y VIDEO MODE
+(<a href="https://retrometalproject.github.io/launcher/es.html#settings">guía de RetroMetal, 10</a>), y estas propias:</p>
+<table class="keys">
+  <tr><th>Fila</th><th></th></tr>
+  <tr><td>VIDEO SCALING, ASPECT RATIO, TIMING, PALETTE</td><td>como en el menú (sección 8)</td></tr>
+  <tr><td>AUDIO OUTPUT</td><td>en HDMI, el sonido por HDMI o por el JACK de 3,5 mm (una Pi 3 o una Pi 4 Model B). Una
+  pantalla sin sonido, como un monitor DVI, lo recibe por el jack. En vídeo compuesto el sonido va siempre por el
+  jack.</td></tr>
+  <tr><td>AUDIO GAIN</td><td>el volumen: 1X, 2X, 4X u 8X, uno para HDMI y otro para el jack. Por encima del valor por
+  defecto, «warning: audio may clip»: los sonidos más fuertes pueden distorsionarse.</td></tr>
+  <tr><td>LINK</td><td>para desarrollo; desactivado en tu tarjeta</td></tr>
+  <tr><td>RESTART</td><td>reinicia la Pi y vuelve a MetalNess: <kbd>ENTER</kbd> y otra vez <kbd>ENTER</kbd></td></tr>
+  <tr><td>EXIT</td><td>vuelve al launcher: <kbd>ENTER</kbd> y otra vez <kbd>ENTER</kbd></td></tr>
+  <tr><td>HIDDEN</td><td>los nombres que no aparecen en las listas: los archivos propios de la Pi y los indicados en un
+  <code>ignore.txt</code> en la raíz de la tarjeta (un nombre, o una ruta con <code>/</code>, uno por línea;
+  <code>*</code> sustituye a cualquier secuencia de caracteres)</td></tr>
+</table>
+<p><kbd>←</kbd> <kbd>→</kbd> cambian una fila que se muestra como &lt; valor &gt;.</p>
+
+<h3>9.1 ABOUT</h3>
+<p>ABOUT muestra la versión y la compilación de MetalNess, su licencia y sus créditos. <kbd>ENTER</kbd> muestra la página
+técnica, y <kbd>ENTER</kbd> otra vez vuelve: la placa, su procesador, la memoria, la tarjeta, el vídeo, el sonido, la
+red y los dispositivos USB.</p>
+<figure><img src="images/about.png" alt="ABOUT" width="1280" height="720"></figure>
+<p>MetalNess se actualiza desde CATALOG en el launcher (<a href="https://retrometalproject.github.io/launcher/es.html#catalog">guía de RetroMetal, 6</a>). Actualizarlo o
+borrarlo deja la carpeta <code>NES</code> como está: tus juegos y tus partidas se quedan.</p>
+
+<h2 id="trouble"><span class="n">10.</span> Problemas y soluciones</h2>
+<p>Para la imagen, la red y los mandos, mira la sección
+<a href="https://retrometalproject.github.io/launcher/es.html#trouble">Problemas y soluciones de la guía de RetroMetal</a>.</p>
+<table class="keys">
+  <tr><th>Qué pasa</th><th>Qué hacer</th></tr>
+  <tr><td>«No games here.»</td><td>La carpeta no tiene juegos: copia en ella los tuyos, sin comprimir, o ve a otra carpeta
+  (sección 4).</td></tr>
+  <tr><td>«Disk games need the BIOS: ...»</td><td>Copia la tuya en <code>NES/disksys.rom</code> (5.1).</td></tr>
+  <tr><td>Un juego de disco pide la cara B una y otra vez, o da ERR 07</td><td>Se cambió antes de que el juego la pidiera: cámbiala dos veces más, o
+  arranca el juego de nuevo (5.2).</td></tr>
+  <tr><td>Un juego de disco se queda en negro al arrancar</td><td>Dale un minuto: algunos tardan eso en cargar (5.2).</td></tr>
+  <tr><td>A y B están al revés</td><td>BUTTONS: NORMAL (7.1).</td></tr>
+  <tr><td>Un estado no se carga</td><td>Puede ser de otra versión de MetalNess (6.2).</td></tr>
+  <tr><td>Una partida se pierde al apagar</td><td>Abre el menú antes de apagar la Pi (6.1).</td></tr>
+  <tr><td>El movimiento da saltitos en un juego europeo</td><td>Va a 50 Hz: elige un VIDEO MODE de 50 Hz, como HDMI 720p50, o
+  TIMING VIDEO (sección 8).</td></tr>
+  <tr><td>Un juego europeo va demasiado rápido</td><td>MetalNess no lo conoce: pon <code>(Europe)</code> en el nombre de su archivo (sección 4).</td></tr>
+  <tr><td>Un juego de disparar no responde</td><td>Puede que necesite la Zapper, que MetalNess aún no tiene (sección 4).</td></tr>
+  <tr><td>Un problema con la emulación</td><td>Cuéntanoslo en
+  <a href="https://github.com/RetroMetalProject/metalness/issues">la página de MetalNess</a>, no a los autores de Nestopia: este
+  no es el Nestopia oficial.</td></tr>
+  <tr><td>El sonido se oye bajo, o distorsiona</td><td>SETTINGS, AUDIO GAIN: más alto o más bajo (sección 9).</td></tr>
+  <tr><td>La pantalla HDMI no tiene sonido</td><td>En una Pi 3 o 4, SETTINGS, AUDIO OUTPUT: HDMI. Una pantalla sin
+  sonido, como un monitor DVI, lo tiene en el jack de la Pi (sección 9).</td></tr>
+</table>
+
+<h2 id="credits"><span class="n">11.</span> Créditos y licencias</h2>
+<p>MetalNess © 2026 David Programa. Es software libre bajo la Licencia Pública General de GNU, versión 3 o cualquier
+versión posterior; su código fuente está en
+<a href="https://github.com/RetroMetalProject/metalness">github.com/RetroMetalProject/metalness</a>. Nestopia,
+que va dentro, está bajo la misma licencia, versión 2 o cualquier versión posterior.</p>
+<p><b>MetalNess no es el Nestopia oficial.</b> Usa el núcleo de
+<a href="https://gitlab.com/jgemu/nestopia">Nestopia</a>, sin cambios; sus autores no le dan soporte.</p>
+<p>La emulación: <a href="https://gitlab.com/jgemu/nestopia">Nestopia</a>, de Martin Freij, los colaboradores de Nestopia UE y Rupert
+Carmichael, el emulador de NES y Famicom que es el corazón de MetalNess, tal como lo distribuye
+<a href="https://github.com/libretro/nestopia">libretro</a>, con su base de datos de cartuchos;
+<a href="https://www.slack.net/~ant/libs/ntsc.html">nes_ntsc</a>, de Shay Green, dentro de Nestopia;
+<a href="https://www.firebrandx.com/nespalette.html">FirebrandX</a>: cinco de las seis paletas de MetalNess, tal como las recoge
+<a href="https://github.com/ducalex/retro-go">retro-go</a>, de Alex Duchesne; la sexta es la de nofrendo, de Matthew Conte.</p>
+<p>La plataforma: <a href="https://github.com/rsta2/circle">Circle</a>, de Rene Stange, el entorno C++ bare metal para
+la Raspberry Pi sobre el que está construido, con FatFs de ChaN, el código de arranque de la Pi 4 (Raspberry Pi Ltd y
+Stephen Warren) y el controlador Wi-Fi portado de Plan 9; <a href="https://github.com/smuehlst/circle-stdlib">circle-stdlib</a>,
+de Stephan Mühlstrasser, con <a href="https://github.com/smuehlst/circle-newlib">newlib para Circle</a>: las bibliotecas
+estándar de C y C++; <a href="https://github.com/rsta2/hostap">hostap</a>, la versión de Circle del hostapd /
+wpa_supplicant de Jouni Malinen: la Wi-Fi; <a href="https://terminus-font.sourceforge.net">Terminus</a>, de Dimitar
+Zhekov, tal como la distribuye console-setup de Debian: las fuentes de la pantalla y de la página del servidor de
+archivos; <a href="https://github.com/nayuki/QR-Code-generator">QR Code generator</a>, de Project Nayuki: el código QR
+del servidor de archivos; el <a href="https://github.com/raspberrypi/firmware">firmware de la Raspberry Pi</a> y sus
+árboles de dispositivos (compilados a partir del <a href="https://github.com/raspberrypi/linux">Linux de Raspberry
+Pi</a>), de Raspberry Pi Ltd, que lleva el zip de la versión.</p>
+<p>El juego de las imágenes: Alter Ego, de Denis Grachev, llevado a la NES por Shiru, con música de Richard «Kulor» Armijo.</p>
+<p>Raspberry Pi es una marca de Raspberry Pi Ltd. NES, Famicom y Famicom Disk System son marcas de Nintendo; MetalNess no está
+afiliado a Nintendo.</p>
+
+<footer>MetalNess 0.5.0 beta · © 2026 David Programa · <a href="https://retrometalproject.github.io/launcher/es.html">Guía de RetroMetal</a></footer>
+</main>
+</body>
+</html>
