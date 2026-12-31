@@ -85,9 +85,11 @@ public:
 	// the app keeps elsewhere on the card stays. Not the launcher. FALSE if APPS/<id> isn't there or can't be renamed
 	static boolean Delete (const char *pId);
 
-	// Downloads pURL (".../catalog.txt") and its signature (the same address with ".sig"), checks it, reads it. A serial
-	// below nMinSerial is refused (an old catalog replayed)
-	boolean Fetch (const char *pURL, u32 nMinSerial = 0);
+	// Downloads pURLs (".../catalog.txt"; several, with spaces between) and each one's signature (the same
+	// address with ".sig"), checks them, reads the one with the highest serial (the first, between equals); an address
+	// that fails is left out. A serial below nMinSerial is refused (an old catalog replayed)
+	boolean Fetch (const char *pURLs, u32 nMinSerial = 0);
+	const char *GetURL (void) const				{ return m_URL.c_str (); }	// the address taken
 
 	u32 GetSerial (void) const				{ return m_nSerial; }
 	unsigned GetAPI (void) const				{ return m_nAPI; }
@@ -111,6 +113,7 @@ public:
 	const char *GetReport (void) const			{ return m_Report.c_str (); }
 
 private:
+	boolean FetchOne (const std::string &rURL, std::string &rText);
 	boolean Parse (const std::string &rText);
 	boolean InstallSlot (const std::string &rZip, const TRelease &rRelease, const std::string &rSHA, u64 nStart);
 	boolean Verify (const std::string &rText, const std::string &rSignature);

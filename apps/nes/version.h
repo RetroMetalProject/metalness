@@ -7,6 +7,6 @@
 #ifndef RM_METALNESS_VERSION_H
 #define RM_METALNESS_VERSION_H
 
-#define METALNESS_VERSION	"0.5.0 beta"
+#define METALNESS_VERSION	"0.5.0.1 beta"
 
 #endif

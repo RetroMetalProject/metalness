@@ -10,7 +10,7 @@ It plays NTSC and PAL cartridges, with the sound chips some Famicom cartridges a
 console's BIOS, which is Nintendo's and doesn't come inside MetalNess: with a network it downloads it at its first start; without one, yours goes
 in the card as `NES/disksys.rom`. The Zapper is not supported yet.
 
-This is the source of MetalNess 0.5.0 beta (build `2816c269`, shown in its ABOUT).
+This is the source of MetalNess 0.5.0.1 beta (build `3c67d027`, shown in its ABOUT).
 
 **MetalNess is not the official Nestopia.** It uses [Nestopia](https://gitlab.com/jgemu/nestopia)'s core, unchanged, in a program of its own.
 Nestopia's authors give it no support: please report its problems here, not there.
@@ -45,7 +45,7 @@ for the Raspberry Pi 4 Model B and 400 and `kernel_2712.img` for the Raspberry P
 Pi 4's start code (Circle's `boot/armstub`). `release.py` packs them into `out/release/`, one zip for every model as
 the catalog offers it (MetalNess's folder on a RETROMETAL card, `APPS/nes/`), with `SHA256SUMS`.
 
-**Releases:** GitHub Actions builds each tag, `v<version>` (this one `v0.5.0-beta`), in these steps and publishes the
+**Releases:** GitHub Actions builds each tag, `v<version>` (this one `v0.5.0.1-beta`), in these steps and publishes the
 zip. Built with the same toolchain, in any folder without spaces in its path, the kernels are byte-identical to the
 release's.
 

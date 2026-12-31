@@ -1,6 +1,6 @@
 # Licences
 
-MetalNess 0.5.0 beta, build 2816c269. Everything here not listed below is MetalNess's own: **GPL-3.0-or-later**,
+MetalNess 0.5.0.1 beta, build 3c67d027. Everything here not listed below is MetalNess's own: **GPL-3.0-or-later**,
 Copyright (c) 2026 David Crespo Tascón (`COPYING`).
 
 | Path | Licence | Notes |

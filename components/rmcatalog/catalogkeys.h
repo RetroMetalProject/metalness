@@ -9,8 +9,11 @@
 #ifndef RM_LAUNCHER_CATALOGKEYS_H
 #define RM_LAUNCHER_CATALOGKEYS_H
 
-// The public catalog (settings.txt's `catalog` names another: a private one on the home network)
-#define RM_CATALOG_URL	"https://retrometalproject.github.io/catalog/catalog.txt"
+// The public catalog's two addresses, GitHub Pages and the repository's raw file (both asked, the highest
+// serial taken; Pages needs a GitHub job after a push, the raw file none). settings.txt's `catalog` names another: a
+// private one on the home network
+#define RM_CATALOG_URL	"https://retrometalproject.github.io/catalog/catalog.txt " \
+			"https://raw.githubusercontent.com/RetroMetalProject/catalog/main/catalog.txt"
 #define RM_CATALOG_KEYS_DIR	"RETROMETAL/keys"	// a development card's test key, after the ones here
 
 static const char *const s_CatalogKeys[] =

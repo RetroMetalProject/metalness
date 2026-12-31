@@ -5,15 +5,15 @@
 # version: the catalog's; build: its ID, as ABOUT shows it; tag: the release's, which the workflow checks
 # channel: the catalog's (the third number even, stable; odd, test)
 id nes
-version 0.5.0-beta
-build 2816c269
-tag v0.5.0-beta
+version 0.5.0.1-beta
+build 3c67d027
+tag v0.5.0.1-beta
 channel stable
 licence GPL-3.0-or-later
 source https://github.com/RetroMetalProject/metalness
 firmware 0641c5bf25d185d5bf25d8dcafd1da6dc8fdbf68
 
-zip nes-0.5.0-beta.zip pi3,pi4,pi5
+zip nes-0.5.0.1-beta.zip pi3,pi4,pi5
 keep cmdline.txt
 keep video.txt
 file APPS/nes/COPYING card/COPYING 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
@@ -30,8 +30,8 @@ file APPS/nes/bcm2712-rpi-cm5l-cm5io.dtb firmware/bcm2712-rpi-cm5l-cm5io.dtb 51e
 file APPS/nes/bcm2712d0-rpi-5-b.dtb firmware/bcm2712d0-rpi-5-b.dtb 9003c3b6243a0fa0b19b30ac6cae7e9f5fe8dc93d9342064a2623f4916040abd
 file APPS/nes/cmdline.txt card/cmdline.txt e43ad5a1115a856980523b07d3fe73330b9e9272331eca855aced4902f4bca3d
 file APPS/nes/info.txt card/info.txt 8274110fae7777b34b8d50c575a9cacb1044cb068c00b3772e94c002031df3f8
-file APPS/nes/kernel8-rpi4.img out/kernel8-rpi4.img 63dd5c7395ebd67f130e18516730e3021e80ee7ff1072b7e28fdb87f0e1e965e
-file APPS/nes/kernel8.img out/kernel8.img 9587972400e47d0e13e24218a14834f398410b954c333d8c7e0f42bbc125e822
-file APPS/nes/kernel_2712.img out/kernel_2712.img ab66bfdce43ce0198f291f1329ee5ecec6b7257427c0f5a75471d740ff19121b
+file APPS/nes/kernel8-rpi4.img out/kernel8-rpi4.img 15bf8cb96a2a42e4d3352701bcb45e57072a588b41e733e8a39f90a3a4c98bf7
+file APPS/nes/kernel8.img out/kernel8.img 9aebad4301418142ad8e3ef35e6b2807ae16b555f879d5e127e69830a11bd4d8
+file APPS/nes/kernel_2712.img out/kernel_2712.img 7258ecbdf41c239584bb5b4b3c5fd43b4e88f8a1036776d87331581e3573ed37
 file APPS/nes/overlays/bcm2712d0.dtbo firmware/overlays/bcm2712d0.dtbo b73210c9256ff4b4963365f9acc49c0f7449f17eeddf21355e23dd011da899ec
 file APPS/nes/video.txt card/video.txt f7481b119300a5000b0a6a17a0a1fef6aa7aa60114f6e8eb8438c645679ce891
