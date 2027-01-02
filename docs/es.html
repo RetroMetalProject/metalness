@@ -20,7 +20,7 @@
 
 <main id="top">
 <h1 class="title">METALNESS</h1>
-<p class="lead">La NES y la Famicom para la Raspberry Pi · versión 0.5.0.1 beta</p>
+<p class="lead">La NES y la Famicom para la Raspberry Pi · versión 0.5.2 beta</p>
 
 <nav class="toc">
 <ol>
@@ -139,12 +139,18 @@ está puesta: cámbiala entonces dos veces más, a la A y otra vez a la B.</p>
   tarjeta. También se escribe cada minuto, y al salir del juego.</li>
 </ul>
 <h3>6.2 Estados</h3>
-<p>Un estado es la consola entera, guardada en cualquier momento del juego. Hay 35 ranuras, de la 1 a la 9 y de la A a la Z:
-en SAVE STATE, en el menú, <kbd>←</kbd> <kbd>→</kbd> eligen la ranura y <kbd>ENTER</kbd> guarda. La fila dice SAVED cuando la
-ranura tiene uno. LOAD STATE, en la misma ranura, lo recupera. GAMES muestra cuántos estados tiene un juego.</p>
-<p>Un estado es un archivo junto al juego: <code>nombre.ns1</code>, <code>nombre.ns2</code> y así sucesivamente. Puede que una
-versión nueva de MetalNess no cargue los estados de una anterior: para lo que quieras conservar, usa la partida del propio
-juego.</p>
+<p>Un estado es la consola entera, guardada en cualquier momento del juego. SAVE STATES, en el menú, muestra los estados del juego, cada uno con su
+imagen y el tiempo que llevabas jugado. Guarda todos los que quieras; GAMES muestra cuántos tiene un juego.</p>
+<figure><img src="images/states.png" alt="SAVE STATES" width="1280" height="720">
+<figcaption>SAVE STATES: la primera imagen guarda la partida tal como está; las demás son sus estados, el más nuevo primero.</figcaption></figure>
+<ul>
+  <li><b>Guardar:</b> <kbd>ENTER</kbd> en la primera imagen, SAVE STATE.</li>
+  <li><b>Cargar:</b> <kbd>ENTER</kbd> en un estado.</li>
+  <li><b>UNDO LOAD</b> es tu partida tal como estaba antes de la última carga, por si cargaste sin querer. Se queda ahí hasta que vuelves a guardar.</li>
+  <li><b>Borrar:</b> <kbd>D</kbd> dos veces en un estado. Con un mando, el botón de arriba (Y en un mando de Xbox) dos veces.</li>
+  <li><b>Estados de antes de la versión 0.5.2:</b> <kbd>M</kbd>, o el botón izquierdo de un mando (X en uno de Xbox), trae los que tenga este juego.</li>
+</ul>
+<p>Los estados están en la carpeta <code>.rmpsaves</code>, junto al juego, y van por su nombre: un juego que renombres o muevas los pierde. Para lo que quieras conservar mucho tiempo, usa la partida del propio juego: puede que una versión nueva de MetalNess no cargue los estados de una anterior.</p>
 
 <h2 id="controls"><span class="n">7.</span> Controles</h2>
 <h3>7.1 Teclado y mando</h3>
@@ -176,7 +182,9 @@ ejecuta.</p>
 <table class="keys">
   <tr><th>Fila</th><th></th></tr>
   <tr><td>CONTINUE</td><td>vuelve al juego</td></tr>
-  <tr><td>SAVE STATE, LOAD STATE</td><td>los estados, por ranuras (6.2)</td></tr>
+  <tr><td>SAVE STATES</td><td>los estados guardados del juego (6.2)</td></tr>
+  <tr><td>CONTROLS</td><td>las teclas y los mandos en pantalla, en tres páginas (<kbd>←</kbd> <kbd>→</kbd>)</td></tr>
+  <tr><td>RESET</td><td>el botón de reinicio de la consola: <kbd>ENTER</kbd> y otra vez <kbd>ENTER</kbd></td></tr>
   <tr><td>DISK</td><td>en un juego de disco: la cara que quieres poner, y <kbd>ENTER</kbd> (5.2)</td></tr>
   <tr><td>VIDEO SCALING</td><td>cómo se amplía la imagen (8.1)</td></tr>
   <tr><td>ASPECT RATIO</td><td>la forma de la imagen (8.1)</td></tr>
@@ -189,8 +197,6 @@ ejecuta.</p>
   <tr><td>BUTTONS</td><td>INVERT (la predeterminada) o NORMAL: intercambia A y B</td></tr>
   <tr><td>PALETTE</td><td>los colores: la NES enviaba los suyos a la tele, y no había dos teles que los mostraran igual. PVM (la predeterminada,
   la de un monitor de estudio), SMOOTH, NOFRENDO, COMPOSITE, CLASSIC o NTSC</td></tr>
-  <tr><td>RESET</td><td>el botón de reinicio de la consola: <kbd>ENTER</kbd> y otra vez <kbd>ENTER</kbd></td></tr>
-  <tr><td>CONTROLS</td><td>las teclas y los mandos en pantalla, en tres páginas (<kbd>←</kbd> <kbd>→</kbd>)</td></tr>
   <tr><td>EXIT TO MENU</td><td>vuelve a la pantalla exterior: <kbd>ENTER</kbd> y otra vez <kbd>ENTER</kbd></td></tr>
   <tr><td>EXIT TO LAUNCHER</td><td>vuelve al launcher: <kbd>ENTER</kbd> y otra vez <kbd>ENTER</kbd></td></tr>
 </table>
@@ -294,7 +300,7 @@ Pi</a>), de Raspberry Pi Ltd, que lleva el zip de la versión.</p>
 <p>Raspberry Pi es una marca de Raspberry Pi Ltd. NES, Famicom y Famicom Disk System son marcas de Nintendo; MetalNess no está
 afiliado a Nintendo.</p>
 
-<footer>MetalNess 0.5.0.1 beta · © 2026 David Programa · <a href="https://retrometalproject.github.io/launcher/es.html">Guía de RetroMetal</a></footer>
+<footer>MetalNess 0.5.2 beta · © 2026 David Programa · <a href="https://retrometalproject.github.io/launcher/es.html">Guía de RetroMetal</a></footer>
 </main>
 </body>
 </html>

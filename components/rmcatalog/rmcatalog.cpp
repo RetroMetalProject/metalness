@@ -245,6 +245,66 @@ char CRMCatalog::LauncherSlot (void)
 	return c == 'A' || c == 'B' ? c : 0;
 }
 
+// launcher.txt: written as launcher.tmp, the old one deleted, the new one renamed. A cut between the two leaves no
+// launcher.txt (the root's launcher boots) and a whole launcher.tmp, which Recover renames. 0, or what failed
+static const char *WriteLauncherText (const char *pText, unsigned nLength)
+{
+	FIL File;
+	if (f_open (&File, Full ("launcher.tmp").c_str (), FA_WRITE | FA_CREATE_ALWAYS) != FR_OK)
+	{
+		return "launcher_tmp";
+	}
+	UINT nDone = 0;
+	const FRESULT Written = f_write (&File, pText, (UINT) nLength, &nDone);
+	const FRESULT Closed = f_close (&File);
+	if (Written != FR_OK || Closed != FR_OK || nDone != (UINT) nLength)
+	{
+		f_unlink (Full ("launcher.tmp").c_str ());
+		return "launcher_tmp";
+	}
+	f_unlink (Full ("launcher.txt").c_str ());
+	return f_rename (Full ("launcher.tmp").c_str (), Full ("launcher.txt").c_str ()) == FR_OK ? 0 : "launcher_txt";
+}
+
+static const char RainbowLines[] = "# No rainbow from the firmware: the launcher and its apps show their own splash\ndisable_splash=1\n";
+
+boolean CRMCatalog::RainbowOff (void)
+{
+	if (LauncherSlot () == 0)
+	{
+		return FALSE;
+	}
+	FIL File;
+	if (f_open (&File, Full ("launcher.txt").c_str (), FA_READ) != FR_OK)
+	{
+		return FALSE;
+	}
+	char Text[1024];
+	const FSIZE_t nSize = f_size (&File);
+	UINT nRead = 0;
+	const FRESULT Result = f_read (&File, Text, sizeof Text - 1, &nRead);
+	f_close (&File);
+	if (Result != FR_OK || nRead != nSize)		// not read whole (longer than any of ours): left as it is
+	{
+		return FALSE;
+	}
+	Text[nRead] = '\0';
+	if (strstr (Text, "disable_splash") != 0)
+	{
+		return FALSE;
+	}
+	std::string New (Text, nRead);
+	if (New.back () != '\n')
+	{
+		New += '\n';
+	}
+	New += RainbowLines;
+	const char *pFailed = WriteLauncherText (New.c_str (), New.size ());
+	CLogger::Get ()->Write (From, pFailed == 0 ? LogNotice : LogWarning, "the firmware's rainbow off in launcher.txt: %s",
+				pFailed == 0 ? "added" : pFailed);
+	return pFailed == 0;
+}
+
 unsigned CRMCatalog::Recover (void)
 {
 	unsigned nFixed = 0;
@@ -937,29 +997,18 @@ boolean CRMCatalog::InstallSlot (const std::string &rZip, const TRelease &rRelea
 		f_close (&File);
 	}
 
-	// launcher.txt names the new slot: written as launcher.tmp, the old one deleted, the new one renamed. A cut between
-	// the two leaves no launcher.txt (the root's launcher boots) and a whole launcher.tmp, which Recover renames
+	// launcher.txt names the new slot
 	const int n = snprintf (Text, sizeof Text,
 				"# RetroMetal's launcher: the slot the firmware boots, written by its update; missing, the\n"
-				"# card's root (its own launcher). Version %s.\nos_prefix=LAUNCHER/%c/\n",
-				rRelease.Version.c_str (), cTarget);
-	UINT nDone = 0;
-	if (   f_open (&File, Full ("launcher.tmp").c_str (), FA_WRITE | FA_CREATE_ALWAYS) != FR_OK
-	    || f_write (&File, Text, (UINT) n, &nDone) != FR_OK || nDone != (UINT) n
-	    || f_close (&File) != FR_OK)
-	{
-		f_unlink (Full ("launcher.tmp").c_str ());
-		f_unlink (Full (rZip).c_str ());
-		Fail ("launcher_tmp");
-		return FALSE;
-	}
-	f_unlink (Full ("launcher.txt").c_str ());
-	if (f_rename (Full ("launcher.tmp").c_str (), Full ("launcher.txt").c_str ()) != FR_OK)
-	{
-		Fail ("launcher_txt");		// no launcher.txt: the root's launcher boots; Recover renames at its start
-		return FALSE;
-	}
+				"# card's root (its own launcher). Version %s.\nos_prefix=LAUNCHER/%c/\n%s",
+				rRelease.Version.c_str (), cTarget, RainbowLines);
+	const char *pFailed = WriteLauncherText (Text, (unsigned) n);
 	f_unlink (Full (rZip).c_str ());
+	if (pFailed != 0)
+	{
+		Fail (pFailed);			// without launcher.txt the root's launcher boots; Recover renames at its start
+		return FALSE;
+	}
 
 	char Line[120];
 	snprintf (Line, sizeof Line, " slot=%c was=%c install_ms=%u", cTarget, cActive != 0 ? cActive : '-',

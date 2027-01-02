@@ -26,4 +26,4 @@ const emu_outer_t nes_outer = {
 	 "the Nestopia UE contributors, Rupert Carmichael).",
 	 "Put your games in the NES/ folder. Disk games need disksys.rom there: with a network it downloads by itself. NES and Famicom are Nintendo's; not affiliated with Nintendo.", 0},
 	3, s_Controls,
-	"MetalNess", METALNESS_VERSION, "https://github.com/RetroMetalProject/metalness", 0, ".ns"}	/* .ns1: Nestopia's states; .st1 is the ESP32 version's nofrendo's */;
+	"MetalNess", METALNESS_VERSION, "https://github.com/RetroMetalProject/metalness", 0, ".ns", 0, "metalness"}	/* .ns1: Nestopia's states; .st1 is the ESP32 version's nofrendo's */;

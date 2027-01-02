@@ -333,7 +333,7 @@ static uint8_t *Battery (size_t *pLen)
 	return *pLen != 0 ? (uint8_t *) s_pBattery : 0;
 }
 
-static int StateSave (const char *pPath)
+static int StateWrite (void)
 {
 	std::ostringstream Out (std::ios::out | std::ios::binary);
 	if (NES_FAILED (Api::Machine (s_Emulator).SaveState (Out, Api::Machine::NO_COMPRESSION)))
@@ -341,30 +341,16 @@ static int StateSave (const char *pPath)
 		return -1;
 	}
 	const std::string Data = Out.str ();
-	FILE *pFile = fopen (pPath, "wb");
-	if (pFile == 0)
-	{
-		return -1;
-	}
-	const bool bOK = fwrite (Data.data (), 1, Data.size (), pFile) == Data.size ();
-	return fclose (pFile) == 0 && bOK ? 0 : -1;
+	return emu_state_out (Data.data (), Data.size ()) ? 0 : -1;
 }
 
-static int StateLoad (const char *pPath)
+static int StateRead (size_t nBytes)
 {
-	FILE *pFile = fopen (pPath, "rb");
-	if (pFile == 0)
+	std::string Data (nBytes, '\0');
+	if (nBytes == 0 || !emu_state_in (&Data[0], nBytes))
 	{
 		return -1;
 	}
-	std::string Data;
-	char Buffer[4096];
-	size_t n;
-	while ((n = fread (Buffer, 1, sizeof Buffer, pFile)) > 0)
-	{
-		Data.append (Buffer, n);
-	}
-	fclose (pFile);
 	std::istringstream In (Data, std::ios::in | std::ios::binary);
 	return NES_FAILED (Api::Machine (s_Emulator).LoadState (In)) ? -1 : 0;
 }
@@ -427,8 +413,8 @@ static emu_machine_t Make (void)
 	M.disc_label = SideLabel;
 	M.files_wanted = FilesWanted;
 	M.files_done = "BIOS downloaded";
-	M.state_save = StateSave;
-	M.state_load = StateLoad;
+	M.state_write = StateWrite;
+	M.state_read = StateRead;
 	M.stat = Stat;
 	M.setting = "PALETTE";
 	M.settings = 6;

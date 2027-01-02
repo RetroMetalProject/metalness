@@ -80,6 +80,12 @@ public:
 	// LAUNCHER/update.zip. Returns how many were put right
 	static unsigned Recover (void);
 
+	// The firmware's rainbow off on a card written before the boot splash: disable_splash=1 added to
+	// launcher.txt, which config.txt includes, once, by a launcher that shows the splash. After os_prefix, as the
+	// launchers already out look for their slot in the file's first 255 bytes. config.txt is never written. TRUE: added.
+	// Nothing where there is no launcher.txt (the card's own launcher runs) or the file has a disable_splash of its own
+	static boolean RainbowOff (void);
+
 	// An app deleted (the launcher's CATALOG, D twice): APPS/<id> renamed APPS/<id>.del,
 	// then removed with all it holds, so a cut never leaves half an app that looks whole (Recover removes a .del). What
 	// the app keeps elsewhere on the card stays. Not the launcher. FALSE if APPS/<id> isn't there or can't be renamed

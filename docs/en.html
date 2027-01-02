@@ -19,7 +19,7 @@
 
 <main id="top">
 <h1 class="title">METALNESS</h1>
-<p class="lead">The NES and Famicom for the Raspberry Pi · version 0.5.0.1 beta</p>
+<p class="lead">The NES and Famicom for the Raspberry Pi · version 0.5.2 beta</p>
 
 <nav class="toc">
 <ol>
@@ -135,11 +135,18 @@ then change twice more, to A and back to B.</p>
   It is also written every minute, and when you leave the game.</li>
 </ul>
 <h3>6.2 States</h3>
-<p>A state is the whole console, saved at any moment of the game. There are 35 slots, 1 to 9 and A to Z: on SAVE STATE in
-the menu, <kbd>←</kbd> <kbd>→</kbd> choose the slot and <kbd>ENTER</kbd> saves. The row says SAVED when the slot holds one.
-LOAD STATE, in the same slot, brings it back. GAMES shows how many states a game has.</p>
-<p>A state is a file beside the game: <code>name.ns1</code>, <code>name.ns2</code> and so on. A new version of MetalNess may
-not load the states of an older one: for what you want to keep, use the game's own save.</p>
+<p>A state is the whole console, saved at any moment of the game. SAVE STATES, in the menu, shows the game's states, each with its
+picture and how long you had played. Save as many as you like; GAMES shows how many a game has.</p>
+<figure><img src="images/states.png" alt="SAVE STATES" width="1280" height="720">
+<figcaption>SAVE STATES: the first picture saves the game as it is now; the others are its states, the newest first.</figcaption></figure>
+<ul>
+  <li><b>Save:</b> <kbd>ENTER</kbd> on the first picture, SAVE STATE.</li>
+  <li><b>Load:</b> <kbd>ENTER</kbd> on a state.</li>
+  <li><b>UNDO LOAD</b> is your game as it was before the last load, in case you loaded by mistake. It stays until you save again.</li>
+  <li><b>Delete:</b> <kbd>D</kbd> twice on a state. On a pad, its top button (Y on an Xbox pad) twice.</li>
+  <li><b>States from before version 0.5.2:</b> <kbd>M</kbd>, or a pad's left button (X on an Xbox pad), brings in the ones this game has.</li>
+</ul>
+<p>The states are in the folder <code>.rmpsaves</code>, beside the game, and go by its name: a game you rename or move loses them. For what you want to keep for long, use the game's own save: a new version of MetalNess may not load the states of an older one.</p>
 
 <h2 id="controls"><span class="n">7.</span> Controls</h2>
 <h3>7.1 Keyboard and pad</h3>
@@ -170,7 +177,9 @@ it. <kbd>↑</kbd> <kbd>↓</kbd> choose a row, <kbd>←</kbd> <kbd>→</kbd> ch
 <table class="keys">
   <tr><th>Row</th><th></th></tr>
   <tr><td>CONTINUE</td><td>back to the game</td></tr>
-  <tr><td>SAVE STATE, LOAD STATE</td><td>states, by slot (6.2)</td></tr>
+  <tr><td>SAVE STATES</td><td>the game's saved states (6.2)</td></tr>
+  <tr><td>CONTROLS</td><td>the keys and the pads on the screen, in three pages (<kbd>←</kbd> <kbd>→</kbd>)</td></tr>
+  <tr><td>RESET</td><td>the console's reset button: <kbd>ENTER</kbd>, then <kbd>ENTER</kbd> again</td></tr>
   <tr><td>DISK</td><td>in a disk game: the side to put in, then <kbd>ENTER</kbd> (5.2)</td></tr>
   <tr><td>VIDEO SCALING</td><td>how the picture is enlarged (8.1)</td></tr>
   <tr><td>ASPECT RATIO</td><td>the picture's shape (8.1)</td></tr>
@@ -183,8 +192,6 @@ it. <kbd>↑</kbd> <kbd>↓</kbd> choose a row, <kbd>←</kbd> <kbd>→</kbd> ch
   <tr><td>BUTTONS</td><td>INVERT (the default) or NORMAL: swaps A and B</td></tr>
   <tr><td>PALETTE</td><td>the colours: the NES gave its own to the TV, and no two TVs showed them alike. PVM (the default, a studio monitor's), SMOOTH,
   NOFRENDO, COMPOSITE, CLASSIC or NTSC</td></tr>
-  <tr><td>RESET</td><td>the console's reset button: <kbd>ENTER</kbd>, then <kbd>ENTER</kbd> again</td></tr>
-  <tr><td>CONTROLS</td><td>the keys and the pads on the screen, in three pages (<kbd>←</kbd> <kbd>→</kbd>)</td></tr>
   <tr><td>EXIT TO MENU</td><td>back to the outer screen: <kbd>ENTER</kbd>, then <kbd>ENTER</kbd> again</td></tr>
   <tr><td>EXIT TO LAUNCHER</td><td>back to the launcher: <kbd>ENTER</kbd>, then <kbd>ENTER</kbd> again</td></tr>
 </table>
@@ -285,7 +292,7 @@ carries.</p>
 <p>Raspberry Pi is a trademark of Raspberry Pi Ltd. NES, Famicom and Famicom Disk System are trademarks of Nintendo; MetalNess is not affiliated
 with Nintendo.</p>
 
-<footer>MetalNess 0.5.0.1 beta · © 2026 David Programa · <a href="https://retrometalproject.github.io/launcher/en.html">RetroMetal guide</a></footer>
+<footer>MetalNess 0.5.2 beta · © 2026 David Programa · <a href="https://retrometalproject.github.io/launcher/en.html">RetroMetal guide</a></footer>
 </main>
 </body>
 </html>
